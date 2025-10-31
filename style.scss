@@ -131,7 +131,6 @@ main {
       color: var(--cod-gray-200);
       font-family: A7;
       position: relative;
-      overflow-x: hidden;
       // nav left
       .nav_left {
         @include flex_row(center);
@@ -291,7 +290,7 @@ main {
         h1 {
           font-family: A7;
           font-size: clamp(50px, 5vw, 90px);
-          font-weight: 100;
+          font-weight: 300 !important;
           line-height: 0.85;
           color: var(--mercury);
           .text_highlight {
@@ -371,9 +370,9 @@ main {
     }
     .view_1_cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(375px, 1fr));
+      grid-template-columns: repeat(8, minmax(375px, 1fr));
       align-items: start;
-      justify-content: center;
+      justify-content: start;
       gap: 1rem;
       width: 100%;
       .card {
@@ -625,9 +624,8 @@ main {
             align-items: center;
             gap: 4rem;
             .nav_items_right_bootcamp {
-              background: red;
               position: relative;
-              span {
+              .bootcamp {
                 padding: 0px 12px;
                 border-radius: 8px;
                 display: flex;
@@ -640,17 +638,53 @@ main {
                   font-size: 1.2rem;
                 }
               }
-              .bootcamp_menu{
+              .bootcamp_menu {
                 position: absolute;
-                top: 4rem;
+                min-width: 220px;
+                background-color: var(--cod-gray);
+                padding: 1rem;
+                border-radius: 12px;
+                top: 100%;
+                left: 50%;
+                transform: translateX(-50%) translateY(10px);
+                visibility: hidden;
+                opacity: 0;
+                transition: all 0.3s ease;
+                .bootcamp_dropdown_items {
+                  font-family: A7;
+                  text-align: start;
+                  display: block;
+                  padding: 1rem;
+                  border-radius: 8px;
+                  transition: all 0.3s ease;
+
+                  .bootcamp_menu_title {
+                    font-size: 1.2rem;
+                    font-weight: 200;
+                    color: var(--mercury);
+                    display: block;
+                    text-wrap: nowrap;
+                  }
+                  .bootcamp_menu_para {
+                    font-size: 0.8rem;
+                    font-weight: 200;
+                    opacity: 0.7;
+                    text-align: start;
+                  }
+                }
               }
+            }
+            .bootcamp_dropdown_items:hover {
+              background: rgb(255, 255, 255, 0.1);
+            }
+            .nav_items_right_bootcamp:hover .bootcamp_menu {
+              opacity: 1;
+              visibility: visible;
+              transform: translateX(-50%) translateY(0);
             }
             .nav_items_right_bootcamp .bootcamp::after {
               content: url("images/arrow-drop-down-line.png");
-             margin-top: 7px;
-            }
-            .nav_items_right_bootcamp span:hover {
-              background-color: rgb(255, 255, 255, 0.1);
+              margin-top: 7px;
             }
             a {
               text-decoration: none;
@@ -674,7 +708,7 @@ main {
         .hero_1 {
           gap: 4rem;
           h1 {
-            width: 45%;
+            width: 49%;
           }
           .couress_btn {
             padding: 0.7rem 2.2rem;
@@ -707,6 +741,7 @@ main {
       }
       .view_1_cards {
         grid-template-columns: repeat(auto-fit, minmax(375px, 1fr));
+         justify-content: center;
         row-gap: 7rem;
         .card {
           .everything_about_card {
